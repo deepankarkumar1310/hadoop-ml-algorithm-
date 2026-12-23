@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Development: Climate Resilience Across Indian Districts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f5f7f9; --card:#ffffff; --ink:#15212c; --muted:#56687a; --line:#d9e1e8;
+  --monsoon:#0b6e69; --monsoon-soft:#e2f1ef;
+  --f-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#0f171e; --card:#16212b; --ink:#e6edf3; --muted:#9db0c2; --line:#2a3a48;
+  --monsoon:#3cc2b8; --monsoon-soft:#12322f; color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:48px 20px 40px}
+h1{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.2;margin:8px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.eyebrow{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--monsoon)}
+.muted{color:var(--muted)}
+a{color:var(--monsoon)}
+:focus-visible{outline:2px solid var(--monsoon);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-family:var(--f-mono);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.82rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--monsoon);transform:translateY(-2px)}
+.card h2{font-size:1.15rem;margin:6px 0 8px}
+.card .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--monsoon)}
+.links{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.92rem}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="eyebrow">Big Data project · SRM Institute of Science and Technology</div>
+  <h1>Beyond Development: Explaining Climate Resilience Across Indian Districts</h1>
+  <p class="muted">Why do some developed Indian districts stay highly climate-vulnerable while some less-developed ones are resilient?
+  A Hadoop, Hive and Spark pipeline over 30 years of IMD daily climate data, and B-ACPN, a model that separates what development explains from what climate adds.</p>
+
+  <div class="kpis">
+    <div class="kpi"><b>469</b><span>districts</span></div>
+    <div class="kpi"><b>7.0 M</b><span>district-day rows</span></div>
+    <div class="kpi"><b>1.08 GB</b><span>in HDFS</span></div>
+    <div class="kpi"><b>0.820</b><span>B-ACPN ROC-AUC</span></div>
+  </div>
+
+  <div class="cards">
+    <a class="card" href="demo/">
+      <div class="eyebrow">Walkthrough</div>
+      <h2>Project demo</h2>
+      <p class="muted">Data, the Hadoop pipeline, preprocessing, the B-ACPN district explorer, the model comparison and the climate push map of India.</p>
+      <span class="go">Open the demo →</span>
+    </a>
+    <a class="card" href="dashboard/">
+      <div class="eyebrow">Dashboard</div>
+      <h2>Climate Push Explorer</h2>
+      <p class="muted">Pick any district to see its development baseline, its climate push, the factor driving it and the model's uncertainty.</p>
+      <span class="go">Open the dashboard →</span>
+    </a>
+  </div>
+
+  <div class="links">
+    <a href="demo/video/BDE%20Demo%20Video.mp4">Demo video (2 min, narrated)</a>
+    <a href="https://colab.research.google.com/github/deepankarkumar1310/hadoop-ml-algorithm-/blob/main/notebooks/Review2_Colab.ipynb">Colab notebook</a>
+    <a href="https://github.com/deepankarkumar1310/hadoop-ml-algorithm-">Source code on GitHub</a>
+  </div>
+
+  <footer>
+    Sehjodh Grewal (RA2411031010081) · Devanshu Kumar (RA2411031010102) · Deepankar (RA2411031010103) · Tanmay Singh (RA2411031010118)<br>
+    Faculty: Dr. Banu Priya Prathaban
+  </footer>
+</main>
+</body>
+</html>
