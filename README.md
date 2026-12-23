@@ -1,6 +1,6 @@
 # Beyond Development: Explaining Climate Resilience Across Indian Districts
 
-Big Data project, SRM Institute of Science and Technology — Review 2. Faculty: Dr Bhanu Priya.
+Big Data project, SRM Institute of Science and Technology — Review 2.
 Team: Sehjodh Grewal (RA2411031010081), Devanshu Kumar (RA2411031010102), Deepankar (RA2411031010103),
 Tanmay Singh (RA2411031010118).
 

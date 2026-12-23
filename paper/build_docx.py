@@ -25,8 +25,7 @@ PAPER = Path(__file__).resolve().parent
 FIG = PAPER.parent / "figures"
 OUT = PAPER / "IEEE_Paper_editable.docx"
 AUTHORS = [("Sehjodh Grewal", "sg2827@srmist.edu.in"), ("Devanshu Kumar", "dk5504@srmist.edu.in"),
-           ("Deepankar", "dz9629@srmist.edu.in"), ("Tanmay Singh", "ts4494@srmist.edu.in"),
-           ("Dr. Banu Priya Prathaban", "banuprip2@srmist.edu.in")]
+           ("Deepankar", "dz9629@srmist.edu.in"), ("Tanmay Singh", "ts4494@srmist.edu.in")]
 AFFIL = ["Department of Networking and Communications, School of Computing",
          "SRM Institute of Science & Technology", "Kattankulathur, Chennai, India"]
 
@@ -230,8 +229,8 @@ def finish(docx):
     title = paras[0]
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     _font(title, 24, False)
-    # author block: 3 + 2 names, as in the PDF
-    tbl = d.add_table(rows=1, cols=3)
+    # author block: 2 + 2 names, as in the PDF
+    tbl = d.add_table(rows=1, cols=2)
     tbl2 = d.add_table(rows=1, cols=2)
     for tb in (tbl, tbl2):
         tb.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -242,12 +241,12 @@ def finish(docx):
     for cell, (name, mail) in zip(cells, AUTHORS):
         p = cell.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         r = p.add_run(name); r.bold = True; r.font.size = Pt(11); r.font.name = "Times New Roman"
-        for line in AFFIL + [mail] + (["Corresponding Author"] if name.startswith("Dr.") else []):
+        for line in AFFIL + [mail]:
             q = cell.add_paragraph(); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
             q.paragraph_format.space_after = Pt(0)
             rr = q.add_run(line); rr.font.size = Pt(9); rr.font.name = "Times New Roman"
-            rr.italic = line in AFFIL[:2] or line == "Corresponding Author"
-    # 3 names, then 2 names centred under them, as in the PDF
+            rr.italic = line in AFFIL[:2]
+    # 2 names, then 2 names under them, as in the PDF
     title._p.addnext(tbl._tbl)
     gap = OxmlElement("w:p"); tbl._tbl.addnext(gap)
     gap.addnext(tbl2._tbl)
